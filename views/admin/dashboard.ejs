@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+<h1>Tableau de bord</h1>
+<div class="stats-grid">
+  <div class="stat-card"><span class="stat-num"><%= stats.users %></span><span>Utilisateurs</span></div>
+  <div class="stat-card"><span class="stat-num"><%= stats.courses %></span><span>Formations</span></div>
+  <div class="stat-card"><span class="stat-num"><%= stats.enrollments %></span><span>Inscriptions</span></div>
+  <div class="stat-card"><span class="stat-num"><%= stats.revenue.toFixed(2) %> FCFA</span><span>Revenus</span></div>
+</div>
+
+<h2>Utilisateurs récents</h2>
+<table class="table">
+  <thead><tr><th>Nom</th><th>Email</th><th>Rôle</th><th>Date</th></tr></thead>
+  <tbody>
+    <% recentUsers.forEach(u => { %>
+      <tr><td><%= u.name %></td><td><%= u.email %></td><td><%= u.role %></td><td><%= new Date(u.created_at).toLocaleDateString('fr-FR') %></td></tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<h2>Paiements récents</h2>
+<table class="table">
+  <thead><tr><th>Utilisateur</th><th>Formation</th><th>Montant</th><th>Statut</th><th>Date</th></tr></thead>
+  <tbody>
+    <% recentPayments.forEach(p => { %>
+      <tr><td><%= p.user_name %></td><td><%= p.course_title %></td><td><%= p.amount.toFixed(2) %> FCFA</td><td><%= p.status %></td><td><%= new Date(p.created_at).toLocaleDateString('fr-FR') %></td></tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<nav class="admin-nav">
+  <a href="/admin/courses" class="btn">Formations</a>
+  <a href="/admin/users" class="btn">Utilisateurs</a>
+  <a href="/admin/payments" class="btn">Paiements</a>
+  <a href="/activation/admin" class="btn">Codes d'activation</a>
+</nav>
+<%- include('../partials/footer') %>

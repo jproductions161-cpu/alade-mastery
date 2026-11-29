@@ -1,0 +1,12 @@
+<%- include('partials/header') %>
+<div class="cert-view">
+  <h1>Certificat de réussite</h1>
+  <div class="cert-card">
+    <p>Décerné à <strong><%= cert.user_name %></strong></p>
+    <p>Pour la formation <strong><%= cert.course_title %></strong></p>
+    <p>Numéro : <%= cert.certificate_number %></p>
+    <p>Émis le <%= new Date(cert.issued_at).toLocaleDateString('fr-FR') %></p>
+  </div>
+  <a href="/certificate/download/<%= cert.id %>" class="btn">Télécharger le PDF</a>
+</div>
+<%- include('partials/footer') %>

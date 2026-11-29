@@ -1,0 +1,56 @@
+<%- include('partials/header') %>
+<h1>Mon profil</h1>
+<div class="profile-grid">
+  <div class="card">
+    <h2>Informations</h2>
+    <form method="post" action="/profile/update">
+      <div class="form-group">
+        <label>Nom</label>
+        <input type="text" name="name" value="<%= user.name %>" required>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" value="<%= user.email %>" disabled>
+      </div>
+      <button class="btn">Mettre à jour</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Mes formations</h2>
+    <% if (enrollments.length === 0) { %><p class="muted">Aucune formation.</p><% } %>
+    <ul class="enroll-list">
+      <% enrollments.forEach(e => { %>
+        <li>
+          <a href="/learn/<%= e.course_id %>"><%= e.title %></a>
+          <div class="progress-bar small"><div class="progress-fill" style="width:<%= e.progress %>%"></div></div>
+          <small><%= e.progress %>% - <%= e.status %></small>
+          <% if (e.status === 'completed') { %>
+            <form method="post" action="/certificate/issue/<%= e.course_id %>" style="display:inline"><button class="btn btn-sm">Obtenir le certificat</button></form>
+          <% } %>
+        </li>
+      <% }) %>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Mes certificats</h2>
+    <% if (certs.length === 0) { %><p class="muted">Aucun certificat.</p><% } %>
+    <ul>
+      <% certs.forEach(c => { %>
+        <li><a href="/certificate/view/<%= c.id %>"><%= c.course_title %></a> - <%= new Date(c.issued_at).toLocaleDateString('fr-FR') %> <a href="/certificate/download/<%= c.id %>"><i class="fas fa-download"></i></a></li>
+      <% }) %>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Mes paiements</h2>
+    <% if (payments.length === 0) { %><p class="muted">Aucun paiement.</p><% } %>
+    <ul>
+      <% payments.forEach(p => { %>
+        <li><%= p.course_title %> - <%= p.amount.toFixed(2) %> FCFA - <%= p.status %> - <%= new Date(p.created_at).toLocaleDateString('fr-FR') %></li>
+      <% }) %>
+    </ul>
+  </div>
+</div>
+<%- include('partials/footer') %>

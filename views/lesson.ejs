@@ -1,0 +1,60 @@
+<%- include('partials/header') %>
+<div class="learn-layout">
+  <aside class="sidebar">
+    <h3><%= course.title %></h3>
+    <ul class="lesson-nav">
+      <% lessons.forEach((l, i) => { %>
+        <li class="<%= l.id === lesson.id ? 'active' : '' %>">
+          <a href="/learn/<%= course.id %>/lesson/<%= l.id %>">
+            <span class="num"><%= i+1 %></span> <%= l.title %>
+          </a>
+        </li>
+      <% }) %>
+    </ul>
+  </aside>
+  <section class="learn-main">
+    <h1><%= lesson.title %></h1>
+    <% if (lesson.description) { %><p class="muted"><%= lesson.description %></p><% } %>
+
+    <% if (lesson.type === 'video') { %>
+      <% if (lesson.content_url && (lesson.content_url.includes('youtube.com') || lesson.content_url.includes('youtu.be'))) { %>
+        <div class="video-wrapper">
+          <iframe src="<%= lesson.content_url.replace('watch?v=','embed/').replace('youtu.be/','youtube.com/embed/') %>" frameborder="0" allowfullscreen></iframe>
+        </div>
+      <% } else if (lesson.file_path) { %>
+        <video controls class="video-player"><source src="<%= lesson.file_path %>"></video>
+      <% } else if (lesson.content_url) { %>
+        <video controls class="video-player"><source src="<%= lesson.content_url %>"></video>
+      <% } else { %>
+        <p class="muted">Aucune vidéo disponible.</p>
+      <% } %>
+    <% } else if (lesson.type === 'document') { %>
+      <% if (lesson.file_path) { %>
+        <p><a href="<%= lesson.file_path %>" target="_blank" class="btn"><i class="fas fa-file-pdf"></i> Ouvrir le document</a></p>
+      <% } else if (lesson.content_url) { %>
+        <p><a href="<%= lesson.content_url %>" target="_blank" class="btn">Ouvrir le document</a></p>
+      <% } %>
+    <% } else { %>
+      <div class="lesson-text"><%= lesson.content_url || '' %></div>
+    <% } %>
+
+    <div class="lesson-actions">
+      <% if (!completed) { %>
+        <form method="post" action="/learn/<%= course.id %>/lesson/<%= lesson.id %>/complete">
+          <button class="btn btn-success">Marquer comme terminé</button>
+        </form>
+      <% } else { %>
+        <span class="done-badge"><i class="fas fa-check-circle"></i> Leçon terminée</span>
+      <% } %>
+      <% if (quiz) { %>
+        <a href="/quiz/<%= quiz.id %>" class="btn btn-secondary">Passer le quiz</a>
+      <% } %>
+    </div>
+
+    <div class="lesson-nav-buttons">
+      <% if (prev) { %><a href="/learn/<%= course.id %>/lesson/<%= prev.id %>" class="btn btn-outline">← Précédent</a><% } %>
+      <% if (next) { %><a href="/learn/<%= course.id %>/lesson/<%= next.id %>" class="btn btn-outline">Suivant →</a><% } %>
+    </div>
+  </section>
+</div>
+<%- include('partials/footer') %>

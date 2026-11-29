@@ -1,0 +1,23 @@
+<%- include('../partials/header') %>
+<h1>Gestion des formations</h1>
+<a href="/admin/courses/new" class="btn">+ Nouvelle formation</a>
+<table class="table">
+  <thead><tr><th>Titre</th><th>Prix</th><th>Niveau</th><th>Publié</th><th>Actions</th></tr></thead>
+  <tbody>
+    <% courses.forEach(c => { %>
+      <tr>
+        <td><%= c.title %></td>
+        <td><%= c.price.toFixed(2) %> FCFA</td>
+        <td><%= c.level %></td>
+        <td><%= c.published ? 'Oui' : 'Non' %></td>
+        <td>
+          <a href="/admin/courses/<%= c.id %>/edit" class="btn btn-sm">Modifier</a>
+          <form method="post" action="/admin/courses/<%= c.id %>/delete" style="display:inline" onsubmit="return confirm('Supprimer ?')">
+            <button class="btn btn-sm btn-danger">Supprimer</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+<%- include('../partials/footer') %>

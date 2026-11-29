@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+<div class="learn-layout">
+  <aside class="sidebar">
+    <h3><%= course.title %></h3>
+    <ul class="lesson-nav">
+      <% lessons.forEach((l, i) => { %>
+        <li class="<%= completedIds.includes(l.id) ? 'done' : '' %>">
+          <a href="/learn/<%= course.id %>/lesson/<%= l.id %>">
+            <span class="num"><%= i+1 %></span> <%= l.title %>
+            <% if (completedIds.includes(l.id)) { %><i class="fas fa-check-circle"></i><% } %>
+          </a>
+        </li>
+      <% }) %>
+    </ul>
+  </aside>
+  <section class="learn-main">
+    <h2>Bienvenue dans la formation</h2>
+    <p class="muted">Sélectionnez une leçon dans le menu pour commencer. Vous avez complété <%= completedIds.length %> / <%= lessons.length %> leçons.</p>
+    <% if (lessons.length > 0) { %>
+      <a href="/learn/<%= course.id %>/lesson/<%= lessons[0].id %>" class="btn">Commencer</a>
+    <% } %>
+    <p style="margin-top:1rem;"><a href="/forum/<%= course.id %>" class="btn btn-secondary"><i class="fas fa-comments"></i> Forum du cours</a></p>
+  </section>
+</div>
+<%- include('partials/footer') %>

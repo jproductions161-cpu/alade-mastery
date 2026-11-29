@@ -1,0 +1,30 @@
+<%- include('partials/header') %>
+<section class="hero">
+  <h1>Apprenez à votre rythme</h1>
+  <p>Découvrez nos formations en ligne dispensées par des experts. Vidéos, documents, quiz et certificats.</p>
+  <a href="/courses" class="btn btn-lg">Voir les formations</a>
+</section>
+
+<section>
+  <h2 class="section-title">Formations à la une</h2>
+  <div class="grid courses-grid">
+    <% courses.forEach(c => { %>
+      <div class="card course-card">
+        <% if (c.thumbnail) { %><img src="<%= c.thumbnail %>" alt="" class="card-img"><% } else { %><div class="card-img placeholder"><i class="fas fa-book"></i></div><% } %>
+        <div class="card-body">
+          <span class="badge"><%= c.level %></span>
+          <h3><a href="/courses/<%= c.slug %>"><%= c.title %></a></h3>
+          <p class="muted"><%= (c.description||'').slice(0,100) %></p>
+          <div class="card-meta">
+            <span><i class="fas fa-users"></i> <%= c.students || 0 %></span>
+            <span class="price"><%= c.price > 0 ? c.price.toFixed(2) + ' FCFA' : 'Gratuit' %></span>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+  <% if (!courses || courses.length === 0) { %>
+    <p class="muted center">Aucune formation publiée pour le moment. <a href="/admin">Créer une formation (admin)</a></p>
+  <% } %>
+</section>
+<%- include('partials/footer') %>

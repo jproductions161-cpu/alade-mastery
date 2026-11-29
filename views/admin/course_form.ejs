@@ -1,0 +1,81 @@
+<%- include('../partials/header') %>
+<h1><%= course ? 'Modifier la formation' : 'Nouvelle formation' %></h1>
+
+<form method="post" action="<%= course ? '/admin/courses/' + course.id : '/admin/courses' %>" class="form-card">
+  <div class="form-group">
+    <label>Titre</label>
+    <input type="text" name="title" value="<%= course ? course.title : '' %>" required>
+  </div>
+  <div class="form-group">
+    <label>Slug (URL)</label>
+    <input type="text" name="slug" value="<%= course ? course.slug : '' %>" placeholder="auto">
+  </div>
+  <div class="form-group">
+    <label>Description</label>
+    <textarea name="description" rows="4"><%= course ? (course.description||'') : '' %></textarea>
+  </div>
+  <div class="form-row">
+    <div class="form-group">
+      <label>Prix (FCFA)</label>
+      <input type="number" step="0.01" name="price" value="<%= course ? course.price : 0 %>">
+    </div>
+    <div class="form-group">
+      <label>Niveau</label>
+      <select name="level">
+        <option value="beginner" <%= course && course.level==='beginner'?'selected':'' %>>Débutant</option>
+        <option value="intermediate" <%= course && course.level==='intermediate'?'selected':'' %>>Intermédiaire</option>
+        <option value="advanced" <%= course && course.level==='advanced'?'selected':'' %>>Avancé</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Catégorie</label>
+      <input type="text" name="category" value="<%= course ? (course.category||'') : '' %>">
+    </div>
+  </div>
+  <div class="form-group">
+    <label>Image (URL)</label>
+    <input type="text" name="thumbnail" value="<%= course ? (course.thumbnail||'') : '' %>">
+  </div>
+  <div class="form-group">
+    <label><input type="checkbox" name="published" <%= course && course.published ? 'checked' : '' %>> Publié</label>
+  </div>
+  <button type="submit" class="btn"><%= course ? 'Mettre à jour' : 'Créer' %></button>
+</form>
+
+<% if (course) { %>
+  <h2>Leçons</h2>
+  <form method="post" action="/admin/courses/<%= course.id %>/lessons" enctype="multipart/form-data" class="form-card">
+    <div class="form-row">
+      <div class="form-group"><label>Titre</label><input type="text" name="title" required></div>
+      <div class="form-group"><label>Type</label>
+        <select name="type">
+          <option value="video">Vidéo</option>
+          <option value="document">Document</option>
+          <option value="text">Texte</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group"><label>Description</label><textarea name="description" rows="2"></textarea></div>
+    <div class="form-group"><label>URL contenu (vidéo externe / texte)</label><input type="text" name="content_url"></div>
+    <div class="form-group"><label>Fichier (vidéo/document)</label><input type="file" name="file"></div>
+    <div class="form-row">
+      <div class="form-group"><label>Durée (min)</label><input type="number" name="duration_minutes" value="0"></div>
+      <div class="form-group"><label>Position</label><input type="number" name="position" value="<%= lessons.length %>"></div>
+      <div class="form-group"><label><input type="checkbox" name="is_free"> Gratuit</label></div>
+    </div>
+    <button type="submit" class="btn">Ajouter la leçon</button>
+  </form>
+
+  <ul class="lesson-admin-list">
+    <% lessons.forEach(l => { %>
+      <li>
+        <strong><%= l.title %></strong> (<%= l.type %>)
+        <a href="/admin/lessons/<%= l.id %>/quiz" class="btn btn-sm">Quiz</a>
+        <form method="post" action="/admin/lessons/<%= l.id %>/delete" style="display:inline" onsubmit="return confirm('Supprimer ?')">
+          <button class="btn btn-sm btn-danger">Supprimer</button>
+        </form>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>
+<%- include('../partials/footer') %>

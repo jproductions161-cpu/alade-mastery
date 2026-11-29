@@ -1,0 +1,64 @@
+<%- include('partials/header') %>
+<div class="course-detail">
+  <div class="course-header">
+    <% if (course.thumbnail) { %><img src="<%= course.thumbnail %>" alt="" class="course-thumb"><% } %>
+    <div>
+      <span class="badge"><%= course.level %></span>
+      <% if (course.category) { %><span class="badge badge-cat"><%= course.category %></span><% } %>
+      <h1><%= course.title %></h1>
+      <p class="muted"><%= course.description %></p>
+      <div class="course-stats">
+        <span><i class="fas fa-users"></i> <%= course.students || 0 %> étudiants</span>
+        <span><i class="fas fa-play-circle"></i> <%= course.lessons_count || 0 %> leçons</span>
+        <span class="price big"><%= course.price > 0 ? course.price.toFixed(2) + ' FCFA' : 'Gratuit' %></span>
+      </div>
+      <% if (user) { %>
+        <% if (enrolled) { %>
+          <a href="/learn/<%= course.id %>" class="btn btn-lg">Continuer l'apprentissage</a>
+          <div class="progress-bar"><div class="progress-fill" style="width:<%= progress %>%"></div></div>
+          <small><%= progress %>% complété</small>
+        <% } else if (course.price > 0) { %>
+          <a href="/payment/checkout/<%= course.id %>" class="btn btn-lg">Acheter la formation</a>
+        <% } else { %>
+          <form method="post" action="/courses/<%= course.id %>/enroll"><button class="btn btn-lg">S'inscrire gratuitement</button></form>
+        <% } %>
+      <% } else { %>
+        <a href="/auth/login" class="btn btn-lg">Connectez-vous pour commencer</a>
+      <% } %>
+    </div>
+  </div>
+
+  <h2>Programme</h2>
+  <ul class="lesson-list">
+    <% lessons.forEach((l, i) => { %>
+      <li>
+        <span class="lesson-num"><%= i+1 %></span>
+        <div>
+          <strong><%= l.title %></strong>
+          <small class="muted"><%= l.type %> <% if (l.duration_minutes) { %>· <%= l.duration_minutes %> min<% } %> <% if (l.is_free) { %>· <span class="free">Gratuit</span><% } %></small>
+        </div>
+        <% if (l.is_free) { %><i class="fas fa-unlock"></i><% } else { %><i class="fas fa-lock"></i><% } %>
+      </li>
+    <% }) %>
+    <% if (lessons.length === 0) { %><li class="muted">Aucune leçon pour le moment.</li><% } %>
+  </ul>
+
+  <% if (related && related.length) { %>
+  <h2>Formations recommandées</h2>
+  <div class="grid courses-grid">
+    <% related.forEach(r => { %>
+      <div class="card course-card">
+        <div class="card-img placeholder"><i class="fas fa-book"></i></div>
+        <div class="card-body">
+          <span class="badge"><%= r.level %></span>
+          <h3><a href="/courses/<%= r.slug %>"><%= r.title %></a></h3>
+          <div class="card-meta">
+            <span class="price"><%= r.price > 0 ? r.price.toFixed(2) + ' FCFA' : 'Gratuit' %></span>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+  <% } %>
+</div>
+<%- include('partials/footer') %>

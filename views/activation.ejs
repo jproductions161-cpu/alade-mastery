@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+<div class="auth-box">
+  <h2>Activer un cours</h2>
+  <p class="muted">Entrez le code d'activation que vous avez reçu après votre paiement.</p>
+  <% if (error) { %><div class="alert alert-error"><%= error %></div><% } %>
+  <% if (success) { %><div class="alert alert-info"><%= success %></div><% } %>
+  <form method="post" action="/activation/use">
+    <div class="form-group">
+      <label>Code d'activation</label>
+      <input type="text" name="code" required placeholder="SKILL-XXXX-XXXX" style="text-transform:uppercase">
+    </div>
+    <button type="submit" class="btn btn-block">Activer</button>
+  </form>
+  <p class="muted center small">Vous n'avez pas de code ? <a href="/courses">Voir les formations</a></p>
+</div>
+<%- include('partials/footer') %>

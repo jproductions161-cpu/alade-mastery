@@ -1,0 +1,23 @@
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="/" class="brand"><i class="fas fa-graduation-cap"></i> <%= appName %></a>
+    <ul class="nav-links">
+      <li><a href="/courses">Formations</a></li>
+      <% if (user) { %>
+        <li><a href="/profile">Mon profil</a></li>
+      <li><a href="/activation">Activer un cours</a></li>
+        <% if (user.role === 'admin') { %>
+          <li><a href="/admin">Administration</a></li>
+        <% } %>
+        <li>
+          <form action="/auth/logout" method="post" style="display:inline">
+            <button type="submit" class="link-btn">Déconnexion</button>
+          </form>
+        </li>
+      <% } else { %>
+        <li><a href="/auth/login">Connexion</a></li>
+        <li><a href="/auth/register" class="btn btn-sm">Inscription</a></li>
+      <% } %>
+    </ul>
+  </div>
+</nav>

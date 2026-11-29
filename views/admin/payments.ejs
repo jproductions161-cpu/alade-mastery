@@ -1,0 +1,19 @@
+<%- include('../partials/header') %>
+<h1>Paiements</h1>
+<table class="table">
+  <thead><tr><th>Utilisateur</th><th>Formation</th><th>Montant</th><th>Devise</th><th>Statut</th><th>Fournisseur</th><th>Date</th></tr></thead>
+  <tbody>
+    <% payments.forEach(p => { %>
+      <tr>
+        <td><%= p.user_name %></td>
+        <td><%= p.course_title %></td>
+        <td><%= p.amount.toFixed(2) %></td>
+        <td><%= p.currency %></td>
+        <td><%= p.status %></td>
+        <td><%= p.provider %></td>
+        <td><%= new Date(p.created_at).toLocaleDateString('fr-FR') %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+<%- include('../partials/footer') %>

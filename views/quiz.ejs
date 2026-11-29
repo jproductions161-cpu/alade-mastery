@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+<h1><%= quiz.title %></h1>
+<p class="muted">Score minimum pour réussir : <%= quiz.passing_score %>%</p>
+<form method="post" action="/quiz/<%= quiz.id %>/submit" class="quiz-form">
+  <% questions.forEach((q, i) => { %>
+    <div class="question">
+      <h3><%= i+1 %>. <%= q.question %></h3>
+      <% ['a','b','c','d'].forEach(opt => { const val = q['option_' + opt]; if (val) { %>
+        <label class="option">
+          <input type="radio" name="q_<%= q.id %>" value="<%= opt %>" required>
+          <%= val %>
+        </label>
+      <% } }) %>
+    </div>
+  <% }) %>
+  <button type="submit" class="btn btn-lg">Valider</button>
+</form>
+<%- include('partials/footer') %>

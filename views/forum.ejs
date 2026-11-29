@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+<h1>Forum - <%= course.title %></h1>
+<p class="muted">Espace d'échange entre étudiants et formateurs.</p>
+
+<div class="forum-posts">
+  <% posts.forEach(p => { %>
+    <div class="forum-post">
+      <div class="post-header">
+        <strong><%= p.user_name %></strong>
+        <% if (p.user_role === 'admin') { %><span class="badge">Admin</span><% } %>
+        <small class="muted"><%= p.created_at %></small>
+      </div>
+      <div class="post-content"><%= p.content %></div>
+    </div>
+  <% }) %>
+  <% if (posts.length === 0) { %><p class="muted">Aucun message pour le moment. Soyez le premier à poster !</p><% } %>
+</div>
+
+<h2>Nouveau message</h2>
+<form method="post" action="/forum/<%= course.id %>" class="form">
+  <textarea name="content" rows="4" placeholder="Votre message..." required></textarea>
+  <button class="btn">Publier</button>
+</form>
+<p class="muted"><a href="/learn/<%= course.id %>">← Retour au cours</a></p>
+<%- include('partials/footer') %>

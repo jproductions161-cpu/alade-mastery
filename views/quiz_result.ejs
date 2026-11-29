@@ -1,0 +1,8 @@
+<%- include('partials/header') %>
+<div class="result-box <%= passed ? 'success' : 'fail' %>">
+  <h1><%= passed ? 'Bravo !' : 'Pas encore...' %></h1>
+  <p class="score">Score : <%= score %>% (<%= correct %>/<%= total %>)</p>
+  <p><%= passed ? 'Vous avez réussi le quiz.' : 'Score minimum non atteint. Réessayez.' %></p>
+  <a href="/courses" class="btn">Retour aux formations</a>
+</div>
+<%- include('partials/footer') %>

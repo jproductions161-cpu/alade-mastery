@@ -1,0 +1,59 @@
+<%- include('partials/header') %>
+<div class="checkout-box">
+  <h1>Paiement</h1>
+  <h2><%= course.title %></h2>
+  <p class="price big"><%= course.price.toFixed(2) %> FCFA</p>
+  <% if (wavePaymentLink) { %>
+    <div class="wave-payment">
+      <a href="<%= wavePaymentLink %>" target="_blank" class="btn btn-lg btn-block wave-btn">
+        <i class="fas fa-mobile-alt"></i> Payer avec Wave
+      </a>
+      <p class="muted small">Vous serez redirigé vers Wave pour effectuer le paiement. Après paiement, votre accès à la formation sera activé.</p>
+    </div>
+  <% } else { %>
+    <p class="muted">Le paiement Wave n'est pas configuré. Contactez le support.</p>
+  <% } %>
+  <p class="muted center"><a href="/courses/<%= course.slug %>">Annuler</a></p>
+</div>
+
+<div class="payment-info">
+  <h2>Comment le paiement se fait ?</h2>
+  <p>Voici les différentes méthodes de paiement disponibles pour accéder à nos formations :</p>
+  <div class="payment-methods">
+    <div class="payment-method">
+      <i class="fas fa-mobile-alt"></i>
+      <h3>Mobile Money</h3>
+      <p>Payez directement depuis votre téléphone via Orange Money, MTN Mobile Money, Moov Money ou Wave. Rapide et sécurisé.</p>
+      <ul>
+        <li>Orange Money : composez #150*50#</li>
+        <li>MTN MoMo : composez *126#</li>
+        <li>Wave : utilisez l'application Wave</li>
+      </ul>
+    </div>
+    <div class="payment-method">
+      <i class="fas fa-university"></i>
+      <h3>Virement bancaire</h3>
+      <p>Effectuez un virement sur notre compte bancaire. L'accès à la formation est activé sous 24h après réception.</p>
+      <ul>
+        <li>Banque : [Nom de la banque]</li>
+        <li>IBAN : [Votre IBAN]</li>
+        <li>Référence : votre email + nom de la formation</li>
+      </ul>
+    </div>
+    <div class="payment-method">
+      <i class="fas fa-credit-card"></i>
+      <h3>Carte bancaire</h3>
+      <p>Paiement sécurisé par carte Visa, Mastercard via Stripe. Activation immédiate.</p>
+    </div>
+    <div class="payment-method">
+      <i class="fas fa-money-bill-wave"></i>
+      <h3>Paiement en espèces</h3>
+      <p>Rendez-vous dans nos bureaux pour payer en espèces et recevoir votre code d'activation.</p>
+    </div>
+  </div>
+  <div class="payment-note">
+    <p><strong>Note :</strong> Le prix est de <strong>3 030 FCFA</strong>. L'abonnement est mensuel et renouvelable. Vous pouvez annuler à tout moment.</p>
+    <p>Pour toute question, contactez-nous : <a href="mailto:support@skillup-progression.com">support@skillup-progression.com</a></p>
+  </div>
+</div>
+<%- include('partials/footer') %>

@@ -1,0 +1,38 @@
+<%- include('partials/header') %>
+<h1>Formations</h1>
+<form method="get" action="/courses" class="filters">
+  <input type="text" name="q" placeholder="Rechercher..." value="<%= filters.q || '' %>">
+  <select name="category">
+    <option value="">Toutes catégories</option>
+    <% categories.forEach(cat => { %>
+      <option value="<%= cat %>" <%= filters.category === cat ? 'selected' : '' %>><%= cat %></option>
+    <% }) %>
+  </select>
+  <select name="level">
+    <option value="">Tous niveaux</option>
+    <option value="beginner" <%= filters.level === 'beginner' ? 'selected' : '' %>>Débutant</option>
+    <option value="intermediate" <%= filters.level === 'intermediate' ? 'selected' : '' %>>Intermédiaire</option>
+    <option value="advanced" <%= filters.level === 'advanced' ? 'selected' : '' %>>Avancé</option>
+  </select>
+  <button type="submit" class="btn">Filtrer</button>
+</form>
+
+<div class="grid courses-grid">
+  <% courses.forEach(c => { %>
+    <div class="card course-card">
+      <% if (c.thumbnail) { %><img src="<%= c.thumbnail %>" alt="" class="card-img"><% } else { %><div class="card-img placeholder"><i class="fas fa-book"></i></div><% } %>
+      <div class="card-body">
+        <span class="badge"><%= c.level %></span>
+        <h3><a href="/courses/<%= c.slug %>"><%= c.title %></a></h3>
+        <p class="muted"><%= (c.description||'').slice(0,120) %></p>
+        <div class="card-meta">
+          <span><i class="fas fa-users"></i> <%= c.students || 0 %></span>
+          <span><i class="fas fa-play-circle"></i> <%= c.lessons_count || 0 %> leçons</span>
+          <span class="price"><%= c.price > 0 ? c.price.toFixed(2) + ' FCFA' : 'Gratuit' %></span>
+        </div>
+      </div>
+    </div>
+  <% }) %>
+</div>
+<% if (courses.length === 0) { %><p class="muted center">Aucune formation trouvée.</p><% } %>
+<%- include('partials/footer') %>

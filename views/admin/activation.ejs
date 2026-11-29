@@ -1,0 +1,57 @@
+<%- include('../partials/header') %>
+<h1>Codes d'activation</h1>
+
+<div class="form-card">
+  <h2>Générer des codes</h2>
+  <form method="post" action="/activation/admin/generate">
+    <div class="form-row">
+      <div class="form-group">
+        <label>Formation</label>
+        <select name="course_id" required>
+          <% courses.forEach(c => { %>
+            <option value="<%= c.id %>"><%= c.title %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Nombre de codes</label>
+        <input type="number" name="count" value="1" min="1" max="100">
+      </div>
+      <div class="form-group">
+        <label>Expiration (jours, vide = jamais)</label>
+        <input type="number" name="expires_days" min="1">
+      </div>
+    </div>
+    <button type="submit" class="btn">Générer</button>
+  </form>
+</div>
+
+<h2>Codes existants</h2>
+<table class="table">
+  <thead><tr><th>Code</th><th>Formation</th><th>Statut</th><th>Utilisateur</th><th>Créé le</th><th>Actions</th></tr></thead>
+  <tbody>
+    <% codes.forEach(c => { %>
+      <tr>
+        <td><code><%= c.code %></code></td>
+        <td><%= c.course_title %></td>
+        <td>
+          <% if (c.status === 'unused') { %><span class="badge" style="background:#27ae60;color:#fff">Non utilisé</span>
+          <% } else if (c.status === 'used') { %><span class="badge" style="background:#2980b9;color:#fff">Utilisé</span>
+          <% } else { %><span class="badge" style="background:#e74c3c;color:#fff">Expiré</span><% } %>
+        </td>
+        <td><%= c.user_name || '-' %></td>
+        <td><%= new Date(c.created_at).toLocaleDateString('fr-FR') %></td>
+        <td>
+          <% if (c.status === 'unused') { %>
+            <form method="post" action="/activation/admin/<%= c.id %>/delete" style="display:inline" onsubmit="return confirm('Supprimer ce code ?')">
+              <button class="btn btn-sm btn-danger">Supprimer</button>
+            </form>
+          <% } %>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<a href="/admin" class="btn btn-outline">Retour à l'admin</a>
+<%- include('../partials/footer') %>
